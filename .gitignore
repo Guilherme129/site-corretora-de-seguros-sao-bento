@@ -1,0 +1,23 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Python (gerador)
+__pycache__/
+*.pyc
+
+# Segredos — nunca versionar
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# Backups locais do site anterior (guardar fora do repositório)
+backup-site-anterior/

@@ -1,0 +1,58 @@
+# =========================================================
+# São Bento Corretora — configuração para hospedagem Apache/LiteSpeed
+# USAR SOMENTE NA PUBLICAÇÃO DEFINITIVA, após autorização da empresa.
+# (O GitHub Pages ignora este arquivo.)
+# Não altera DNS nem registros MX.
+# =========================================================
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS obrigatório
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Domínio sem www (confirme a versão preferida no Search Console antes de ativar)
+  RewriteCond %{HTTP_HOST} ^www\.saobentocorretoradeseguros\.com\.br$ [NC]
+  RewriteRule ^ https://saobentocorretoradeseguros.com.br%{REQUEST_URI} [L,R=301]
+
+  # Redirecionamentos 301 de URLs do site WordPress atual
+  # (o site atual possui apenas "/" e "/politica-de-privacidade/", que são mantidas)
+  RewriteRule ^feed/?$ /blog/ [L,R=301]
+  RewriteRule ^comments/feed/?$ /blog/ [L,R=301]
+  RewriteRule ^(wp-sitemap|sitemap_index|page-sitemap)\.xml$ /sitemap.xml [L,R=301]
+  RewriteRule ^wp-json/?.*$ / [L,R=301]
+  RewriteRule ^xmlrpc\.php$ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  # DURANTE A DEMONSTRAÇÃO, mantenha também o bloqueio de indexação por cabeçalho:
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# Compressão
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+
+# Cache de arquivos estáticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/png "access plus 180 days"
+  ExpiresByType image/webp "access plus 180 days"
+  ExpiresByType image/avif "access plus 180 days"
+  ExpiresByType font/woff2 "access plus 365 days"
+</IfModule>

@@ -1,0 +1,8 @@
+# PROPOSTA NÃO OFICIAL — fase de demonstração.
+# A proteção contra indexação é feita pela meta tag robots "noindex, nofollow" em TODAS as páginas.
+# O rastreamento fica liberado de propósito: se fosse bloqueado aqui, os buscadores não leriam o noindex.
+# Na publicação definitiva, troque INDEXAR para True em _build/build.py e rode o gerador novamente.
+User-agent: *
+Allow: /
+
+# Sitemap: https://saobentocorretoradeseguros.com.br/sitemap.xml   (habilitar somente na publicação definitiva)

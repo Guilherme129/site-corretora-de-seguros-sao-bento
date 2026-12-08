@@ -1,0 +1,19 @@
+Fontes locais (opcional)
+
+O site usa "Manrope" (títulos) e "Inter" (textos) quando essas fontes estão disponíveis
+e, caso contrário, as fontes do sistema (Segoe UI, system-ui, Helvetica, Arial).
+Nenhuma fonte é carregada de servidores externos.
+
+Para servir as fontes localmente:
+1. Baixe os arquivos .woff2 de Manrope e Inter (ambas têm licença SIL Open Font License).
+2. Salve aqui, por exemplo: manrope-700.woff2, manrope-800.woff2, inter-400.woff2, inter-600.woff2.
+3. No início de assets/css/style.css, adicione um bloco @font-face para cada arquivo, por exemplo:
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+4. Pré-carregue (preload) apenas a fonte usada no título principal, se necessário.
